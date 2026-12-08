@@ -298,7 +298,8 @@ class EpubConverter:
                 t["decoding"] = "async"
                 alone = t.parent is not None and not t.parent.get_text(strip=True) and len(t.parent.find_all("img")) == 1
                 t["class"] = "eimg block" if alone else "eimg"
-                t.setdefault("alt", "")
+                if t.get("alt") is None:
+                    t["alt"] = ""
             if name == "a" and t.get("href"):
                 t["href"] = self.rewrite_href(t["href"], base)
                 if t["href"].startswith(("http:", "https:")):
