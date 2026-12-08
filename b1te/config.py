@@ -1,6 +1,6 @@
 """Book configuration: built-in defaults, deep-merged with an optional TOML file.
 
-Every key is optional. See examples/book.toml for what each one does.
+Every key is optional. See config.toml for what each one does.
 """
 import copy
 import tomllib

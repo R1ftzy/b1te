@@ -49,7 +49,7 @@ Read the output and decide:
 
 ## 3. Write a config
 
-Copy `examples/book.toml` to `book.toml`, keep only the keys you change, and fill `[book]`:
+Copy `config.toml` to `book.toml`, keep only the keys you change, and fill `[book]`:
 title, author, language, license, license_url, source_url, description.
 Use the real facts from the book's title and copyright pages. Leave a field empty if you do not know it.
 
@@ -123,7 +123,7 @@ b1te build BOOK_FILE --pages 1-40 --draft -o trial.html
 b1te check BOOK_FILE trial.html --pages 1-40 > check.txt
 ```
 
-Then paste `inspect.txt`, `check.txt` and `examples/book.toml` into the chat with this message:
+Then paste `inspect.txt`, `check.txt` and `config.toml` into the chat with this message:
 
 > Here is the output of `b1te inspect` and `b1te check` for my book, and the b1te config reference.
 > Write a `book.toml` for this book: fill `[book]` from the metadata, set `[structure]` from the outline,

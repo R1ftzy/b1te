@@ -122,7 +122,7 @@ def inspect_pdf(path):
         print("\nFonts with unknown glyphs (shown as small images unless mapped in [pdf.glyphs]):")
         for f, n in bad.most_common(10):
             print(f"  {n:5d}  {f}")
-    print("\nNext: write a config TOML if the defaults need help (see examples/), then `b1te build`.")
+    print("\nNext: write a config TOML if the defaults need help (see config.toml in the b1te repo), then `b1te build`.")
     if not toc:
         print("  No outline: chapters will be found from large or bold lines. Check the result, or add [structure] settings.")
     elif lv and min(lv) == 1 and lv.get(1, 0) < 6 and lv.get(2, 0) > 6:
@@ -226,7 +226,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="convert a book to HTML")
     b.add_argument("input")
-    b.add_argument("-c", "--config", help="TOML config (see examples/)")
+    b.add_argument("-c", "--config", help="TOML config (see config.toml in the b1te repo)")
     b.add_argument("-o", "--output", help="output .html (default: input name with .html, in the current folder)")
     b.add_argument("--pages", help="PDF pages to convert, e.g. 1-40,100- (for quick trials)")
     b.add_argument("--draft", action="store_true", help="smaller, faster images (for trials)")

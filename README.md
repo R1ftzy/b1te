@@ -28,7 +28,7 @@ b1te build book.pdf -c book.toml -o book.html  # full build
 b1te check book.pdf book.html                  # broken links, missing notes, word coverage
 ```
 
-EPUB works the same way. A config is optional: [`examples/book.toml`](examples/book.toml) lists every key.
+EPUB works the same way. A config is optional: [`config.toml`](config.toml) lists every key.
 
 ## With an AI
 
