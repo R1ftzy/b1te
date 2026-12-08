@@ -1,0 +1,49 @@
+# Jeff Erickson, "Algorithms" (2019), CC BY 4.0
+# Source PDF: https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf
+#   b1te build Algorithms-JeffE.pdf -c examples/algorithms-jeffe.toml -o Algorithms-JeffE.html
+
+[book]
+title = "Algorithms"
+author = "Jeff Erickson"
+language = "en"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+source_url = "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+description = "Algorithms by Jeff Erickson (1st edition, 2019), as one searchable HTML book."
+
+[site]
+theme = "default"
+mode = "auto"
+font = "jetbrains"
+
+[pdf]
+# Pseudocode keywords and procedure names are set in XCharter small caps.
+box_smallcaps_fonts = ["XCharter"]
+# Large lines that the outline does not list are pull quotes, not headings.
+unmatched_large = "callout"
+
+# Characters that the PDF does not map to Unicode.
+[pdf.glyphs.Dingbats]
+n = "♥"
+o = "♦"
+p = "♣"
+m = "♠"
+
+[pdf.glyphs.stmary]
+"�" = "→"
+
+[tags.chapters]
+"Preface" = ["front-matter"]
+"Introduction" = ["basics", "analysis"]
+"Recursion" = ["recursion", "divide-and-conquer", "sorting", "analysis"]
+"Backtracking" = ["recursion", "backtracking", "search"]
+"Dynamic Programming" = ["dynamic-programming", "recursion", "optimization"]
+"Greedy Algorithms" = ["greedy", "optimization", "scheduling"]
+"Basic Graph Algorithms" = ["graphs", "traversal"]
+"Depth-First Search" = ["graphs", "traversal", "dags"]
+"Minimum Spanning Trees" = ["graphs", "greedy", "trees"]
+"Shortest Paths" = ["graphs", "shortest-paths", "dynamic-programming"]
+"All-Pairs Shortest Paths" = ["graphs", "shortest-paths", "dynamic-programming"]
+"Maximum Flows & Minimum Cuts" = ["graphs", "flows", "optimization"]
+"Applications of Flows and Cuts" = ["graphs", "flows", "matching", "reductions"]
+"NP-Hardness" = ["complexity", "reductions", "np-hard"]

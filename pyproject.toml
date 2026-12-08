@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b1te"
+version = "0.1.0"
+description = "Turn a PDF or EPUB book into one self-contained, themed, searchable HTML file."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "R1ftzy" }]
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=1.24", "pillow>=10", "beautifulsoup4>=4.12"]
+keywords = ["pdf", "epub", "ebook", "html", "converter", "reader"]
+
+[project.urls]
+Homepage = "https://github.com/R1ftzy/b1te"
+
+[project.scripts]
+b1te = "b1te.cli:main"
+
+[tool.setuptools]
+packages = ["b1te"]
+
+[tool.setuptools.package-data]
+b1te = ["template.html"]

@@ -1,0 +1,59 @@
+# b1te config: every key is optional. Copy this file, delete what you do not need,
+# and pass it with:  b1te build book.pdf -c book.toml
+# The values below are the defaults.
+
+[book]
+title = ""          # default: from the PDF/EPUB metadata, else the file name
+author = ""
+language = ""       # e.g. "en"; default: EPUB metadata, else "en"
+description = ""    # shown on the About page and in <meta name="description">
+license = ""        # e.g. "CC BY 4.0"
+license_url = ""
+source_url = ""     # where readers can get the original
+note = ""           # extra paragraphs for the About page (blank line = new paragraph)
+
+[site]
+theme = "default"   # default, catppuccin, nord, gruvbox, solarized, rosepine, tokyonight, sepia, oled
+mode = "auto"       # auto (follows the system), light, dark
+font = "jetbrains"  # jetbrains, cascadia-mono, cascadia-code, fira-code, ibm-plex-mono, source-code-pro,
+                    # roboto-mono, inter, atkinson, source-serif, literata, system-sans, system-serif
+about_page = true   # add an "About this edition" page first
+
+[structure]
+chapter_level = 1   # outline level that is one chapter; set 2 when level 1 holds parts
+skip = ['^(table of )?contents$', '^list of (figures|tables)$']   # outline titles (regex) whose pages are dropped
+index = ['^index\b', '^index of\b']                              # outline titles (regex) laid out as an index
+exercises = '^(exercises|problems|questions|homework)\b'          # headings that get the #exercises tag
+front_title = "Front matter"   # name of the pages before the first outline entry
+
+[pdf]
+image_scale = 3.0          # pixels per PDF point for figures and equations (2.0 = smaller file)
+header_band = 0.075        # top fraction of a page searched for running heads
+footer_band = 0.075        # bottom fraction searched for page numbers
+display_math = true        # cut centred equations out as images
+math_fonts = []            # extra font-name parts that count as math, e.g. ["CMMI", "Asana"]
+box_smallcaps_fonts = []   # in framed pseudocode, capitalised words in these fonts become small caps
+code_boxes = "auto"        # framed text: "auto", "code" (always a code grid) or "prose" (always a box)
+heading_min_ratio = 1.08   # a heading line is at least this much larger than body text (or bold)
+unmatched_large = "heading"  # large text the outline does not list: "heading", "callout" or "text"
+# caption_regex = '^\s*(Figure|Fig\.|Table|...)\s*([\dA-Z]+...)'   # see b1te/config.py
+
+# Characters the PDF does not map to Unicode, per font-name prefix (see `b1te inspect`).
+# Unmapped unknown glyphs are kept as small images, so this is optional.
+# [pdf.glyphs.Dingbats]
+# n = "♥"
+# [pdf.glyphs.stmary]
+# "�" = "→"
+
+[epub]
+max_image_width = 1600     # larger raster images are scaled down
+recompress_over = 300000   # raster images over this many bytes are re-encoded as WEBP
+
+[tags]
+auto = true                # tags from content: figures, code, math, tables, exercises, boxes
+markers = { "♥" = "advanced", "★" = "advanced", "*" = "advanced" }   # heading marker -> tag
+
+# Tags per chapter, by chapter title (or chapter number).
+[tags.chapters]
+# "Dynamic Programming" = ["dynamic-programming", "optimization"]
+# "3" = ["recursion"]
