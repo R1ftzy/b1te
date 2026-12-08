@@ -1,9 +1,13 @@
 # b1te
 
-<sub>book2site</sub>
+Books -> Site
 
-Turn a PDF or EPUB book into one self-contained HTML file: chapters, tags, search, footnote popovers,
-nine themes in light and dark, and a font picker. Images are embedded, so the file works offline.
+I lowkenuinely hate reading from pdfs on my laptop, so converted ts very niche and tuff Algorithms book using ~~claude~~ my own hardwork and ts was lwk useful so made ts into a reusable tool <3
+
+ts js a fancy pdf viewer with sm nice to have customisation features :3
+(supports epubs too)
+
+sm screenshots
 
 ![A chapter in the default light theme](docs/light.webp)
 ![Catppuccin dark](docs/dark.webp)
