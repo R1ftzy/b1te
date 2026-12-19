@@ -7,6 +7,8 @@ I lowkenuinely hate reading from pdfs on my laptop, so converted ts very niche a
 ts js a fancy pdf viewer with sm nice to have customisation features :3
 (supports epubs too)
 
+**[try it in ur browser](https://r1ftzy.github.io/projects/b1te)** (no install, ur file stays on ur pc)
+
 sm screenshots
 
 ![A chapter in the default light theme](docs/light.webp)
