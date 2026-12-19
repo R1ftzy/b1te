@@ -617,7 +617,17 @@ function go(hash, flash) {
   }
   closeNav();
 }
-window.addEventListener('hashchange', () => go(location.hash, true));
+/* In-book links go through pushState: a sandboxed copy (no allow-same-origin, e.g. the web demo)
+   may not do fragment navigation in Firefox, so links and location.hash do nothing there. */
+let lastNav = location.hash;
+function nav(h) {
+  if (location.hash === h) { go(h, true); return; }
+  try { history.pushState(null, '', h); } catch (e) { location.hash = h; return; }
+  lastNav = h; go(h, true);
+}
+const onNav = () => { if (location.hash !== lastNav) { lastNav = location.hash; go(location.hash, true); } };
+window.addEventListener('hashchange', onNav);
+window.addEventListener('popstate', onNav);
 
 /* ------------------------------------------------------------ scroll spy, progress, resume */
 const bar = $('#progress');
@@ -633,7 +643,7 @@ function onScroll() {
     lastSpy = id;
     $$('.otp a.cur, .nch ul a.cur').forEach(a => a.classList.remove('cur'));
     $$(`.otp a[href="#${CSS.escape(id)}"], .nch ul a[href="#${CSS.escape(id)}"]`).forEach(a => a.classList.add('cur'));
-    try { history.replaceState(null, '', '#' + id); localStorage.setItem(LAST, id); } catch (e) {}
+    try { history.replaceState(null, '', '#' + id); lastNav = location.hash; localStorage.setItem(LAST, id); } catch (e) {}
   }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -813,7 +823,7 @@ res.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   e.preventDefault(); dlg.close();
   const h = a.getAttribute('href');
-  if (location.hash === h) go(h, true); else location.hash = h;
+  nav(h);
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('#search-btn').addEventListener('click', () => openSearch());
@@ -824,8 +834,14 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openSearch(); return; }
   if (e.key === 'Escape') { hideFn(); panel.hidden = true; closeNav(); }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === '[' && chapters[current - 1]) location.hash = chapters[current - 1].querySelector('h1').id;
-  if (e.key === ']' && chapters[current + 1]) location.hash = chapters[current + 1].querySelector('h1').id;
+  if (e.key === '[' && chapters[current - 1]) nav('#' + chapters[current - 1].querySelector('h1').id);
+  if (e.key === ']' && chapters[current + 1]) nav('#' + chapters[current + 1].querySelector('h1').id);
+});
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); nav(a.getAttribute('href'));
 });
 
 /* ------------------------------------------------------------ start */
