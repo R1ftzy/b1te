@@ -261,13 +261,18 @@ class PdfConverter:
                 r = lk["from"]
                 if lk["kind"] == fitz.LINK_URI and lk.get("uri"):
                     self.page_links[pno].append((r, lk["uri"]))
-                elif lk["kind"] in (fitz.LINK_GOTO, fitz.LINK_NAMED) and lk.get("page") is not None and lk.get("page", -1) >= 0:
+                elif lk["kind"] in (fitz.LINK_GOTO, fitz.LINK_NAMED):
+                    page = lk.get("page")
+                    if isinstance(page, str):  # "#page=5&view=Fit" links: text, counted from 1
+                        page = int(page) - 1 if page.isdecimal() else None
+                    if page is None or page < 0:
+                        continue
                     to = lk.get("to")
                     ty = self.H - to.y if to is not None else 0
                     if not 0 <= ty <= self.H:
                         ty = 0
                     key = len(self.pending_links)
-                    self.pending_links.append((lk["page"], ty, lk.get("nameddest", "") or ""))
+                    self.pending_links.append((page, ty, lk.get("nameddest", "") or ""))
                     self.page_links[pno].append((r, f"@@L{key}@@"))
 
     def pieces(self, pno, s):
